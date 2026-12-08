@@ -1,0 +1,88 @@
+.parcel-card {
+  padding: 1.4rem;
+  border: 1px solid #dce4ef;
+  border-radius: 1rem;
+  background: #fff;
+}
+
+.parcel-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.parcel-card__eyebrow {
+  margin: 0 0 .25rem;
+  color: #718198;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.parcel-card h2 {
+  margin: 0;
+  color: #172b4d;
+  font-size: 1.05rem;
+}
+
+.status-badge,
+.express-tag {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  font-size: .72rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.status-badge { padding: .5rem .7rem; }
+.status-badge--blue { color: #1455a3; background: #e5f0ff; }
+.status-badge--orange { color: #9c4c06; background: #fff0dc; }
+.status-badge--purple { color: #6941a5; background: #f0e8ff; }
+.status-badge--green { color: #176a4a; background: #e2f6ec; }
+.status-badge--gray { color: #596579; background: #edf0f4; }
+
+.parcel-card__details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.4rem 0;
+}
+
+.parcel-card__details div { min-width: 0; }
+.parcel-card__details dt { color: #718198; font-size: .78rem; }
+.parcel-card__details dd {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .45rem;
+  margin: .3rem 0 0;
+  color: #243b5a;
+  font-weight: 650;
+  text-transform: capitalize;
+}
+
+.express-tag {
+  padding: .32rem .45rem;
+  color: #9c4c06;
+  background: #fff0dc;
+  font-size: .62rem;
+  letter-spacing: .04em;
+}
+
+.parcel-card__cancel {
+  padding: .65rem .9rem;
+  border: 1px solid #e3b7b7;
+  border-radius: .65rem;
+  color: #9e3333;
+  background: #fffafa;
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.parcel-card__cancel:hover { background: #fff0f0; }
