@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import ParcelCard from '../components/ParcelCard'
+import { usePageTitle } from '../hooks/usePageTitle'
 import './Page.css'
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api/v1'
@@ -14,6 +15,7 @@ const statuses = [
 ]
 
 function MyParcelsPage() {
+  usePageTitle('My parcels | SwiftParcel')
   const [parcels, setParcels] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')

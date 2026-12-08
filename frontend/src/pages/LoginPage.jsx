@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import { usePageTitle } from '../hooks/usePageTitle'
 import './Page.css'
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api/v1'
@@ -14,6 +15,7 @@ function LoginPage() {
   const { login } = useAuth()
   const navigate = useNavigate()
   const isRegistering = mode === 'register'
+  usePageTitle(isRegistering ? 'Create account | SwiftParcel' : 'Sign in | SwiftParcel')
 
   function updateField(event) {
     setForm((current) => ({ ...current, [event.target.name]: event.target.value }))

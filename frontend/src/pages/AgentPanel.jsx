@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import { usePageTitle } from '../hooks/usePageTitle'
 import './Page.css'
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api/v1'
@@ -24,6 +25,21 @@ function AgentPanel() {
   const [busyKey, setBusyKey] = useState('')
   const { token, logout } = useAuth()
   const navigate = useNavigate()
+  usePageTitle('Agent dashboard | SwiftParcel')
+
+  const totalParcels = parcels.length
+  const activeParcels = parcels.filter((parcel) =>
+    ['booked', 'in-transit', 'out-for-delivery'].includes(parcel.status),
+  ).length
+  const outForDelivery = parcels.filter(
+    (parcel) => parcel.status === 'out-for-delivery',
+  ).length
+  const deliveredParcels = parcels.filter(
+    (parcel) => parcel.status === 'delivered',
+  ).length
+  const cancelledParcels = parcels.filter(
+    (parcel) => parcel.status === 'cancelled',
+  ).length
 
   useEffect(() => {
     const controller = new AbortController()
@@ -180,6 +196,43 @@ function AgentPanel() {
 
       {!loading && (
         <>
+          <section className="analytics-section" aria-labelledby="analytics-title">
+            <div className="section-heading">
+              <div>
+                <p className="eyebrow">Live snapshot</p>
+                <h2 id="analytics-title">Parcel analytics</h2>
+              </div>
+              <span className="section-count">Based on the current parcel queue</span>
+            </div>
+            <div className="analytics-grid">
+              <article className="analytics-card analytics-card--navy">
+                <span>Total parcels</span>
+                <strong>{totalParcels}</strong>
+                <small>All recorded bookings</small>
+              </article>
+              <article className="analytics-card analytics-card--teal">
+                <span>Active parcels</span>
+                <strong>{activeParcels}</strong>
+                <small>Booked or moving through delivery</small>
+              </article>
+              <article className="analytics-card analytics-card--violet">
+                <span>Out for delivery</span>
+                <strong>{outForDelivery}</strong>
+                <small>At the final delivery stage</small>
+              </article>
+              <article className="analytics-card analytics-card--green">
+                <span>Delivered</span>
+                <strong>{deliveredParcels}</strong>
+                <small>Completed successfully</small>
+              </article>
+              <article className="analytics-card analytics-card--amber">
+                <span>Cancelled</span>
+                <strong>{cancelledParcels}</strong>
+                <small>Bookings stopped before delivery</small>
+              </article>
+            </div>
+          </section>
+
           <section className="agent-section" aria-labelledby="parcel-queue-title">
             <div className="section-heading">
               <div>
@@ -226,11 +279,11 @@ function AgentPanel() {
             )}
           </section>
 
-          <section className="agent-section" aria-labelledby="hub-list-title">
+          <section className="agent-section" aria-labelledby="hub-management-title">
             <div className="section-heading">
               <div>
                 <p className="eyebrow">Hub operations</p>
-                <h2 id="hub-list-title">Hubs</h2>
+                <h2 id="hub-management-title">Hub management</h2>
               </div>
               <span className="section-count">{hubs.length} total</span>
             </div>

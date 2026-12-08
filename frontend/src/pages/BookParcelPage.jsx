@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
+import { usePageTitle } from '../hooks/usePageTitle'
 import './Page.css'
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api/v1'
 
 function BookParcelPage() {
+  usePageTitle('Book a parcel | SwiftParcel')
   const [hubs, setHubs] = useState([])
   const [loadingHubs, setLoadingHubs] = useState(true)
   const [hubError, setHubError] = useState('')

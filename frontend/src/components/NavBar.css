@@ -1,53 +1,55 @@
 .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
-  padding: 1rem clamp(1rem, 5vw, 4rem);
-  border-bottom: 1px solid #e2e9f2;
-  background: #fff;
+  padding: .85rem clamp(1rem, 5vw, 4.5rem);
+  border-bottom: 1px solid #ffffff1c;
+  color: #f5fbfa;
+  background: #102b3a;
+  box-shadow: 0 8px 28px #102b3a18;
 }
-
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: .65rem;
-  color: #172b4d;
+  gap: .7rem;
+  color: #f5fbfa;
   font-size: 1.05rem;
   font-weight: 800;
+  letter-spacing: -.02em;
   text-decoration: none;
 }
-
 .brand-mark {
   display: grid;
-  width: 2rem;
-  height: 2rem;
+  width: 2.2rem;
+  height: 2.2rem;
   place-items: center;
-  border-radius: .65rem;
-  color: #fff;
-  background: #1677c8;
+  border-radius: .75rem;
+  color: #082f2a;
+  background: #4ad2b2;
+  box-shadow: 0 5px 14px #4ad2b238;
 }
-
-.site-nav {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: clamp(.7rem, 2vw, 1.5rem);
-}
-
+.site-nav { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; }
 .site-nav a,
 .nav-logout {
-  color: #4d5f78;
+  padding: .62rem .85rem;
+  border: 1px solid transparent;
+  border-radius: .7rem;
+  color: #c9d9dc;
   font: inherit;
-  font-size: .9rem;
+  font-size: .88rem;
   font-weight: 650;
   text-decoration: none;
+  transition: background .16s ease, color .16s ease, border-color .16s ease;
 }
-
-.site-nav a:hover { color: #1677c8; }
-.nav-logout { padding: 0; border: 0; background: none; cursor: pointer; }
-
+.site-nav a:hover { color: #fff; background: #ffffff12; }
+.nav-logout { border-color: #ffffff2c; background: transparent; cursor: pointer; }
+.nav-logout:hover { color: #fff; border-color: #4ad2b2; background: #4ad2b214; }
 @media (max-width: 520px) {
-  .site-header { align-items: flex-start; flex-direction: column; }
-  .site-nav { gap: .8rem; }
+  .site-header { align-items: flex-start; flex-direction: column; gap: .7rem; }
+  .site-nav { width: 100%; gap: .25rem; }
+  .site-nav a, .nav-logout { padding: .55rem .65rem; }
 }
