@@ -24,3 +24,13 @@ SwiftParcel is the ITUE301 AWDF Set A courier booking and tracking project.
 6. Start the API with `npm start` in `backend/` and the UI with `npm run dev` in `frontend/`.
 
 Detailed task measurements and analysis will be added to this README as those features are built.
+
+## API overview
+
+All application routes are under `/api/v1`. The API supports customer registration and login, hub listing and agent hub toggling, parcel booking and customer parcel history, owner-only cancellation, and agent status progression. Protected routes use Bearer JWTs; customer passwords are stored as bcrypt hashes.
+
+The API follows Richardson Maturity Model Level 2: it uses resource-oriented URLs, HTTP methods, and status codes, but does not provide hypermedia controls.
+
+## Cache and asynchronous work
+
+`GET /api/v1/hubs` uses a 60-second in-memory cache and reports `X-Cache: MISS` or `HIT`. An agent hub update invalidates that cache. Booking a parcel emits a `parcel-booked` event; the simulated notification runs asynchronously so the create response does not wait for its two-second delay.

@@ -111,7 +111,7 @@ function LoginPage() {
               autoComplete={isRegistering ? 'new-password' : 'current-password'}
               value={form.password}
               onChange={updateField}
-              minLength={6}
+              minLength={8}
               required
             />
           </label>
