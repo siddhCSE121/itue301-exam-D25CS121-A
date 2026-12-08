@@ -16,8 +16,8 @@ SwiftParcel is the ITUE301 AWDF Set A courier booking and tracking project.
 
 ## Local setup
 
-1. Install Node.js and make sure MongoDB is available locally or through Atlas.
-2. Copy `backend/.env.example` to `backend/.env` and set `MONGO_URI` and `JWT_SECRET`.
+1. Install Node.js and start a local MongoDB Community Server on the default port.
+2. Copy `backend/.env.example` to `backend/.env`. The example uses the local database URI `mongodb://127.0.0.1:27017/swiftparcel`; set a private `JWT_SECRET`.
 3. Copy `frontend/.env.example` to `frontend/.env` if the API URL differs from the local default.
 4. Run `npm install` in both `backend/` and `frontend/`.
 5. Start the API with `npm start` in `backend/` and the UI with `npm run dev` in `frontend/`.
