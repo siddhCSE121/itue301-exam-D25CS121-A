@@ -23,7 +23,16 @@ SwiftParcel is the ITUE301 AWDF Set A courier booking and tracking project.
 5. From `backend/`, run `npm run seed` to add three local hubs, including one that is not operational.
 6. Start the API with `npm start` in `backend/` and the UI with `npm run dev` in `frontend/`.
 
-Detailed task measurements and analysis will be added to this README as those features are built.
+## Lazy-loaded Agent Panel measurement
+
+Both measurements were built with Vite 8.4.2 on the same source snapshot. The first build imports `AgentPanel` directly; the second loads it with `React.lazy` and `Suspense`.
+
+| Build | Main JavaScript bundle | Main bundle gzip |
+| --- | ---: | ---: |
+| Before lazy loading | 272.16 kB | 85.91 kB |
+| After lazy loading | 273.80 kB | 86.59 kB |
+
+The lazy build also emits a separate `AgentPanel` chunk of 0.36 kB (0.25 kB gzip). In this small app, the dynamic-import runtime overhead makes the main bundle 1.64 kB larger, while the agent code is now isolated in a chunk loaded by the agent route. A DevTools Network screenshot under Slow 3G is still needed for the report.
 
 ## API overview
 
