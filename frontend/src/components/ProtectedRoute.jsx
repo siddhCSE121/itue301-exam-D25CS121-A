@@ -1,7 +1,7 @@
 import { Navigate, Outlet } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 
-function ProtectedRoute({ requiredRole, children }) {
+function ProtectedRoute({ requiredRole, redirectTo, children }) {
   const { token, role } = useAuth()
 
   if (!token) {
@@ -9,7 +9,8 @@ function ProtectedRoute({ requiredRole, children }) {
   }
 
   if (requiredRole && role !== requiredRole) {
-    return <Navigate to="/my-parcels" replace />
+    const fallbackRoute = role === 'agent' ? '/agent' : '/my-parcels'
+    return <Navigate to={redirectTo || fallbackRoute} replace />
   }
 
   return children ?? <Outlet />

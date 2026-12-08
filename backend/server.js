@@ -13,6 +13,8 @@ require('./listeners/notificationListener');
 const app = express();
 const PORT = process.env.PORT || 5000;
 
+// NodeCache controls API freshness; avoid browser ETag revalidation returning body-less 304s.
+app.set('etag', false);
 app.use(requestLogger);
 app.use(cors());
 app.use(express.json());

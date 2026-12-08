@@ -62,6 +62,17 @@ router.post(
   },
 );
 
+router.get('/', authGuard, authorize('agent'), async (_req, res) => {
+  const parcels = await Parcel.find()
+    .populate('originHubId', 'name city')
+    .sort({ createdAt: -1 });
+
+  return res.status(200).json({
+    success: true,
+    data: { parcels },
+  });
+});
+
 router.get(
   '/my',
   authGuard,

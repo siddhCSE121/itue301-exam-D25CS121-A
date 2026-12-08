@@ -19,17 +19,20 @@ function NavBar() {
       </Link>
 
       <nav className="site-nav" aria-label="Main navigation">
-        {token ? (
+        {token && role === 'customer' ? (
           <>
             <Link to="/book">Book a parcel</Link>
             <Link to="/my-parcels">My parcels</Link>
-            {role === 'agent' && <Link to="/agent">Agent panel</Link>}
-            <button className="nav-logout" type="button" onClick={handleLogout}>
-              Sign out
-            </button>
           </>
+        ) : token && role === 'agent' ? (
+          <Link to="/agent">Agent panel</Link>
         ) : (
           <Link to="/">Sign in</Link>
+        )}
+        {token && (
+          <button className="nav-logout" type="button" onClick={handleLogout}>
+            Sign out
+          </button>
         )}
       </nav>
     </header>
